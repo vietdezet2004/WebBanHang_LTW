@@ -1,0 +1,121 @@
+:root {
+  --primary-color: #00a300;
+  --primary-hover: #008a00;
+  --bg-light: #ffffff;
+  --bg-container: #fafafa;
+  --border-color: #e0e0e0;
+  --text-color: #333333;
+  --error-color: #d32f2f;
+  --success-color: #388e3c;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-light);
+}
+
+.register-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 12vh auto;
+  padding: 2rem;
+  background-color: var(--bg-container);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.register-container h2 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 1.75rem;
+  color: var(--text-color);
+}
+
+.register-message {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.register-message.success {
+  color: var(--success-color);
+}
+
+.register-message.error {
+  color: var(--error-color);
+}
+
+.register-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.register-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.register-form input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.register-form input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.register-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 1rem;
+}
+
+.register-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+.register-form button:active {
+  transform: scale(0.98);
+}
+
+.links {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: var(--primary-hover);
+}
+
+/* Responsive tweak */
+@media (max-width: 400px) {
+  .register-container {
+    margin: 2vh 1rem;
+    padding: 1.5rem;
+  }
+}

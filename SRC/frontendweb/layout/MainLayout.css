@@ -1,0 +1,49 @@
+:root {
+  --header-height: 80px; 
+  --footer-height: 120px; 
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+}
+
+/* Header không giãn */
+.layout-container > header {
+  flex-shrink: 0;
+}
+
+
+.main-content {
+  flex: 1 1 auto;   
+  position: relative;
+  overflow: auto;    
+}
+
+.main-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.layout-body {
+  display: flex;
+  align-items: flex-start; 
+  position: relative;      
+}
+
+.layout-content {
+  flex: 1;
+  padding: 1rem;
+  position: relative;
+  z-index: 1; 
+}
+
+/* Footer không giãn */
+.layout-container > footer {
+  flex-shrink: 0;
+}
+

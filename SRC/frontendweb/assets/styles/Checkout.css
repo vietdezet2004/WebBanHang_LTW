@@ -1,0 +1,388 @@
+:root {
+  --primary-color: #2e7d32;
+  --primary-dark: #1b5e20;
+  --primary-light: #4caf50;
+  --accent-color: #ff6f00;
+  --success-color: #388e3c;
+  --error-color: #d32f2f;
+  --warning-color: #f57c00;
+  --info-color: #0288d1;
+  --text-light: #ffffff;
+  --text-dark: #263238;
+  --text-muted: #757575;
+  --background-dark: #1c2a25;
+  --background-light: #ffffff;
+  --background-soft: #f8f9fa;
+  --border-color: #e0e0e0;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(46, 125, 50, 0.25);
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+}
+
+.checkout-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: var(--background-light);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+  font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+  position: relative;
+  overflow: hidden;
+  color: var(--text-dark);
+  animation: fadeIn 0.5s ease;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.checkout-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.checkout-title {
+  grid-column: 1 / -1;
+  color: var(--primary-dark);
+  margin: 0 0 25px 0;
+  padding-bottom: 15px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px dashed var(--border-color);
+  position: relative;
+}
+
+.payment-info {
+  grid-column: 2 / 3;
+}
+
+.order-summary {
+  grid-column: 1 / 2;
+  background-color: var(--background-soft);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+  height: fit-content;
+}
+
+.payment-confirmation {
+  grid-column: 3 / 4;
+  background-color: var(--background-soft);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+}
+
+.payment-method {
+  background-color: var(--background-soft);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.payment-method label {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.payment-method label:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.payment-method input[type="radio"] {
+  margin-right: 10px;
+  accent-color: var(--primary-color);
+  width: 18px;
+  height: 18px;
+}
+
+.payment-method label:has(input:checked) {
+  border: 2px solid var(--primary-color);
+  background-color: rgba(76, 175, 80, 0.05);
+}
+
+.delivery-address {
+  margin-bottom: 25px;
+}
+
+.delivery-address input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: all var(--transition-speed);
+  background-color: var(--background-soft);
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.delivery-address input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-focus);
+  background-color: var(--background-light);
+}
+
+.error {
+  color: var(--error-color);
+  background-color: rgba(211, 47, 47, 0.1);
+  padding: 12px 15px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--error-color);
+  margin-bottom: 20px;
+  grid-column: 1 / -1;
+}
+
+.payment-result {
+  background-color: var(--background-soft);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+  margin-top: 20px;
+}
+
+.payment-result p {
+  margin-bottom: 15px;
+}
+
+.qr-code-container {
+  width: 220px;
+  height: 220px;
+  margin: 20px auto;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: white;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-code-container img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform var(--transition-speed);
+}
+
+.qr-code-container img:hover {
+  transform: scale(1.02);
+}
+
+.proof-upload {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: var(--background-light);
+  border: 1px dashed var(--primary-light);
+  border-radius: var(--border-radius);
+}
+
+.proof-upload input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.proof-upload input[type="file"]::-webkit-file-upload-button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.payment-result button,
+.confirm-button {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: all var(--transition-speed);
+}
+
+.payment-result button:hover,
+.confirm-button:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.payment-result button:active,
+.confirm-button:active {
+  transform: translateY(0);
+}
+
+.order-code {
+  background-color: var(--background-light);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  border-left: 4px solid var(--primary-color);
+  font-weight: 500;
+}
+
+.order-code strong {
+  color: var(--primary-dark);
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  grid-column: 1 / -1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.file-name {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cod-message {
+  background-color: rgba(255, 111, 0, 0.05);
+  border-left: 4px solid var(--accent-color);
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: var(--border-radius);
+}
+
+.cod-message p:last-child {
+  margin-bottom: 0;
+}
+
+.back-to-cart {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all var(--transition-speed);
+}
+
+.back-to-cart:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.back-section {
+  margin-top: 30px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px dashed var(--border-color);
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 992px) {
+  .checkout-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .checkout-title {
+    grid-column: 1 / -1;
+  }
+  
+  .order-summary {
+    grid-column: 1 / 2;
+  }
+  
+  .payment-info {
+    grid-column: 2 / 3;
+  }
+  
+  .payment-confirmation {
+    grid-column: 1 / -1;
+  }
+
+  .qr-code-container {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+    margin: 10px;
+    padding: 15px;
+  }
+  
+  .checkout-title {
+    font-size: 1.5rem;
+  }
+  
+  .order-summary,
+  .payment-info,
+  .payment-confirmation {
+    grid-column: 1 / -1;
+  }
+  
+  .payment-method label {
+    padding: 12px;
+  }
+  
+  .proof-upload {
+    padding: 15px;
+  }
+  
+  .payment-result {
+    padding: 15px;
+  }
+
+  .qr-code-container {
+    width: 180px;
+    height: 180px;
+    padding: 8px;
+  }
+}

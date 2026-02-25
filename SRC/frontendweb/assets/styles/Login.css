@@ -1,0 +1,133 @@
+:root {
+  --primary-color: #00a300;
+  --primary-hover: #008a00;
+  --bg-light: #ffffff;
+  --bg-container: #fafafa;
+  --border-color: #e0e0e0;
+  --text-color: #333333;
+  --error-color: #d32f2f;
+  --success-color: #388e3c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-light);
+  height: 100%;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 15vh auto;
+  padding: 2rem;
+  background-color: var(--bg-container);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.login-container h2 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 1.75rem;
+  color: var(--text-color);
+}
+
+.login-message {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.login-message.success {
+  color: var(--success-color);
+}
+
+.login-message.error {
+  color: var(--error-color);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.login-form input,
+.login-form button {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+}
+
+.login-form input {
+  margin-bottom: 1rem;
+}
+
+.login-form input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.login-form button {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+.login-form button:active {
+  transform: scale(0.98);
+}
+
+.links {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: var(--primary-hover);
+}
+
+/* Responsive tweak */
+@media (max-width: 400px) {
+  .login-container {
+    margin: 2vh 1rem;
+    padding: 1.5rem;
+  }
+}

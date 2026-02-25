@@ -1,0 +1,37 @@
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; 
+}
+
+.admin-nav-bar {
+  display: flex;
+  background-color: #ffffff6e;
+  border-bottom: 1px solid #e0e0e0b7;
+  padding: 10px 20px;
+}
+
+.nav-link {
+  margin-right: 20px;
+  text-decoration: none;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background-color: #f5f5f5;
+}
+
+.nav-link.active {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #fafafa00;
+}
